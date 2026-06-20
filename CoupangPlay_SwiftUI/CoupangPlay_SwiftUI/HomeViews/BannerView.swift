@@ -10,17 +10,33 @@ import SwiftUI
 struct BannerView: View {
     var body: some View {
         ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 8) {
-                heroCard
-                    .frame(width: 354, height: 502)
-                    .padding(.leading, 24)
+            LazyHStack(spacing: 0) {
+                ZStack {
+                    bannerView(banners[0])
+                        .frame(width: 354, height: 502)
+                }
+                .containerRelativeFrame(.horizontal)
+                
+                ZStack {
+                    bannerView(banners[0])
+                        .frame(width: 354, height: 502)
+                }
+                .containerRelativeFrame(.horizontal)
+                
+                ZStack {
+                    bannerView(banners[0])
+                        .frame(width: 354, height: 502)
+                }
+                .containerRelativeFrame(.horizontal)
             }
+            .scrollTargetLayout()
         }
+        .scrollTargetBehavior(.paging)
     }
-
-    private var heroCard: some View {
-        ZStack(alignment: .bottom) {
-            Image("Banner")
+    
+    private func bannerView(_ banner: Film) -> some View {
+        return ZStack(alignment: .bottom) {
+            banner.img?
                 .resizable()
                 .scaledToFill()
                 .frame(width: 354, height: 502)
@@ -35,23 +51,8 @@ struct BannerView: View {
             VStack {
                 HStack {
                     HStack {
-                        Image(systemName: "play")
-                            .padding(.leading, 4)
-                        Text("쿠팡플레이 시리즈")
-                            .padding(.trailing, 4)
+                        banner.filmType?.getImage()!
                     }
-                    .font(.system(size: 10, weight: .bold))
-                    .foregroundStyle(.white)
-                    .frame(width: 100, height: 21)
-                    .background(AppColor.blue500)
-                    .clipShape(
-                        UnevenRoundedRectangle(
-                            topLeadingRadius: 0,
-                            bottomLeadingRadius: 0,
-                            bottomTrailingRadius: 7,
-                            topTrailingRadius: 0
-                        )
-                    )
 
                     Spacer()
                 }

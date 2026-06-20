@@ -8,19 +8,22 @@
 import SwiftUI
 
 struct CardView: View {
-    private let images = [
-        "card1",
-        "card2",
-        "card3",
-        "card4",
-        "card5"
+    private let adsList = [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
     ]
 
     var body: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 8) {
-                ForEach(images, id: \.self) { imageName in
-                    Image(imageName)
+                ForEach(adsList, id: \.self) { id in
+                    ads[id]
                         .resizable()
                         .scaledToFill()
                         .frame(width: 82, height: 82)

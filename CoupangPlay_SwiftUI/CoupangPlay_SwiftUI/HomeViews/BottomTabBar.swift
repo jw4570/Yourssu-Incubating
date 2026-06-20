@@ -10,29 +10,25 @@ import SwiftUI
 struct BottomTabBar: View {
     var body: some View {
         HStack {
-            bottomTab("house", "홈", selected: true)
+            bottomTab("property_icon_home", "홈", selected: true)
             Spacer()
-            bottomTab("play", "공개 예정")
+            bottomTab("icon_video", "공개 예정")
             Spacer()
-            bottomTab("magnifyingglass", "검색")
+            bottomTab("icon_search", "검색")
             Spacer()
-            bottomTab("person.circle", "프로필")
+            bottomTab("icon_profile", "프로필")
         }
         .padding(.horizontal, 37)
         .padding(.top, 10)
-        .frame(height: 85)
+        .frame(height: 75)
         .background(
             AppColor.gray900
-                .overlay(alignment: .top) {
-                    AppColor.gray500
-                        .frame(height: 1)
-                }
         )
     }
 
     private func bottomTab(_ icon: String, _ title: String, selected: Bool = false) -> some View {
         VStack(spacing: 3) {
-            Image(systemName: icon)
+            Image(icon)
                 .font(.system(size: 20))
 
             Text(title)
