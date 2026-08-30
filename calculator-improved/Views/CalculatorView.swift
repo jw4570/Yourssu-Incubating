@@ -2,7 +2,7 @@ import SwiftUI
 
 struct CalculatorView: View {
     @State private var viewModel = CalculatorViewModel()
-    
+
     var body: some View {
         VStack {
             header
@@ -26,7 +26,7 @@ struct CalculatorView: View {
             .frame(height: 1)
             .overlay(Color.white)
     }
-    
+
     private var outputBox: some View {
         VStack {
             Spacer()
@@ -48,8 +48,8 @@ struct CalculatorView: View {
         .padding(.top, 30)
         .padding(.bottom, 50)
     }
-    
-    enum CalculatorButtonsDisplay: String {
+
+    private enum CalculatorButtonsDisplay: String {
         case add = "+"
         case subtract = "-"
         case multiply = "×"
@@ -57,9 +57,9 @@ struct CalculatorView: View {
         case modulo = "%"
         case calculate = "="
         case clear = "C"
-        
+
         case dot = "."
-        
+
         case zero = "0"
         case nine = "9"
         case eight = "8"
@@ -70,93 +70,106 @@ struct CalculatorView: View {
         case three = "3"
         case two = "2"
         case one = "1"
+
+        var input: CalculatorViewModel.Input {
+            switch self {
+            case .add:
+                return .operation(.add)
+            case .subtract:
+                return .operation(.subtract)
+            case .multiply:
+                return .operation(.multiply)
+            case .divide:
+                return .operation(.divide)
+            case .modulo:
+                return .operation(.modulo)
+            case .calculate:
+                return .calculate
+            case .clear:
+                return .clear
+            case .dot:
+                return .dot
+            default:
+                return .number(self.rawValue)
+            }
+        }
     }
-    
+
     private var inputBox: some View {
         VStack {
             HStack {
-                button(.clear, Color.calGray800, Color.white) {
-                    viewModel.transform(input: .clear)
-                }
-                button(.modulo, Color.calGray800, Color.white) {
-                    viewModel.transform(input: .operation(.modulo))
-                }
-                button(.divide, Color.calGray800, Color.white) {
-                    viewModel.transform(input: .operation(.divide))
-                }
+                button(.clear, .gray800)
+                button(.modulo, .gray800)
+                button(.divide, .gray800)
             }
             HStack {
-                button(.nine, Color.calGray300, Color.black) {
-                    viewModel.transform(input: .number("9"))
-                }
-                button(.eight, Color.calGray300, Color.black) {
-                    viewModel.transform(input: .number("8"))
-                }
-                button(.seven, Color.calGray300, Color.black) {
-                    viewModel.transform(input: .number("7"))
-                }
-                button(.multiply, Color.calOrange, Color.white) {
-                    viewModel.transform(input: .operation(.multiply))
-                }
+                button(.nine, .gray300)
+                button(.eight, .gray300)
+                button(.seven, .gray300)
+                button(.multiply, .orange)
             }
             HStack {
-                button(.six, Color.calGray300, Color.black) {
-                    viewModel.transform(input: .number("6"))
-                }
-                button(.five, Color.calGray300, Color.black) {
-                    viewModel.transform(input: .number("5"))
-                }
-                button(.four, Color.calGray300, Color.black) {
-                    viewModel.transform(input: .number("4"))
-                }
-                button(.subtract, Color.calOrange, Color.white) {
-                    viewModel.transform(input: .operation(.subtract))
-                }
+                button(.six, .gray300)
+                button(.five, .gray300)
+                button(.four, .gray300)
+                button(.subtract, .orange)
             }
             HStack {
-                button(.three, Color.calGray300, Color.black) {
-                    viewModel.transform(input: .number("3"))
-                }
-                button(.two, Color.calGray300, Color.black) {
-                    viewModel.transform(input: .number("2"))
-                }
-                button(.one, Color.calGray300, Color.black) {
-                    viewModel.transform(input: .number("1"))
-                }
-                button(.add, Color.calOrange, Color.white) {
-                    viewModel.transform(input: .operation(.add))
-                }
+                button(.three, .gray300)
+                button(.two, .gray300)
+                button(.one, .gray300)
+                button(.add, .orange)
             }
             HStack {
-                button(.zero, Color.calGray300, Color.black) {
-                    viewModel.transform(input: .number("0"))
-                }
-                button(.dot, Color.calGray300, Color.black) {
-                    viewModel.transform(input: .dot)
-                }
-                button(.calculate, Color.calOrange, Color.white) {
-                    viewModel.transform(input: .calculate)
-                }
+                button(.zero, .gray300)
+                button(.dot, .gray300)
+                button(.calculate, .orange)
             }
         }
         .padding(.bottom, 10)
     }
-    
+
+    private enum buttonColor {
+        case gray300
+        case gray800
+        case orange
+
+        var color: Color {
+            switch self {
+            case .gray300:
+                return Color.black
+            case .gray800, .orange:
+                return Color.white
+            }
+        }
+
+        var backColor: Color {
+            switch self {
+            case .gray300:
+                return Color.gray300
+            case .gray800:
+                return Color.gray800
+            case .orange:
+                return Color.orange500
+            }
+        }
+    }
+
     @ViewBuilder
     private func button(
         _ display: CalculatorButtonsDisplay,
-        _ backColor: Color = .blue,
-        _ textColor: Color = .black,
-        action: @escaping () -> Void
+        _ colorType: buttonColor = .gray300
     ) -> some View {
-        Button(action: action) {
+        Button {
+            viewModel.transform(input: display.input)
+        } label: {
             Text(display.rawValue)
-                .foregroundStyle(textColor)
+                .foregroundStyle(colorType.color)
                 .frame(maxWidth: .infinity)
                 .frame(height: 80)
                 .background {
                     RoundedRectangle(cornerRadius: 24)
-                        .fill(backColor)
+                        .fill(colorType.backColor)
                 }
         }
         .buttonStyle(.plain)
