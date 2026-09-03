@@ -30,14 +30,16 @@ struct CalculatorView: View {
     private var outputBox: some View {
         VStack {
             Spacer()
-            HStack {
+            ScrollView(.horizontal) {
                 Text(viewModel.output.displayValue)
                     .lineLimit(1)
                     .font(.system(size: 40))
                     .foregroundStyle(Color.white)
             }
-            .frame(maxWidth: .infinity, alignment: .trailing)
+            .defaultScrollAnchor(.trailing)
+            .frame(maxWidth: .infinity)
             .padding(.horizontal, 10)
+            .scrollBounceBehavior(.basedOnSize, axes: .horizontal)
             Spacer()
         }
         .overlay {
